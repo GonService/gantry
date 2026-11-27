@@ -205,7 +205,7 @@ func (s *Server) doCreateLab(ctx context.Context, h *hosts.Host, req createReq) 
 			rts = append(rts, g.Runtime)
 		}
 	}
-	s.store.SetLab(h.Name, req.Name, dir, []string{file}, rts, vmNames(p))
+	s.setLab(ctx, h, req.Name, dir, []string{file}, rts, vmNames(p))
 	resp := map[string]any{"ok": true, "id": req.Name, "path": file}
 	if req.Keychain && strings.TrimSpace(req.Env) != "" {
 		var keys []string

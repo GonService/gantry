@@ -262,8 +262,9 @@ func (s *Store) Remember(host string, ls []Lab) {
 }
 
 // SetLab records the engines (none for a plain lab) and VMs a lab uses. It
-// also remembers the lab, so it shows up before its first container.
-func (s *Store) SetLab(host, id, dir string, files, runtimes, vms []string) {
+// also remembers the lab, so it shows up before its first container. It
+// reports whether the folder, files, engines or VMs changed.
+func (s *Store) SetLab(host, id, dir string, files, runtimes, vms []string) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	m := s.data[host]
@@ -276,11 +277,13 @@ func (s *Store) SetLab(host, id, dir string, files, runtimes, vms []string) {
 	if len(k.Files) == 0 {
 		k.Files = old.Files
 	}
-	if ok && old.Dir == k.Dir && strings.Join(old.Files, ",") == strings.Join(k.Files, ",") && strings.Join(old.Runtimes, ",") == strings.Join(k.Runtimes, ",") && strings.Join(old.VMs, ",") == strings.Join(k.VMs, ",") && k.Used-old.Used < 60 {
-		return
+	same := ok && old.Dir == k.Dir && strings.Join(old.Files, ",") == strings.Join(k.Files, ",") && strings.Join(old.Runtimes, ",") == strings.Join(k.Runtimes, ",") && strings.Join(old.VMs, ",") == strings.Join(k.VMs, ",")
+	if same && k.Used-old.Used < 60 {
+		return false
 	}
 	m[id] = k
 	s.save()
+	return !same
 }
 
 // Adopt remembers a lab found on the host (made by another Gantry), unless

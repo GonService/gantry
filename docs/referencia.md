@@ -232,7 +232,7 @@ Como a conexão funciona:
 
 O usuário remoto precisa ter acesso ao socket. No Docker, isso significa estar no grupo `docker`. No Podman rootless, o `podman.socket` do usuário precisa estar ativo; o app oferece o botão para ativá-lo.
 
-Os projetos que já rodam no servidor aparecem sozinhos, mesmo os que outro Gantry criou (o instalado no próprio servidor, por exemplo). Os de containers vêm pelos rótulos do Compose. Os só de VMs (IOL, Dynamips, VPCS, QEMU) o app encontra nas pastas das VMs do usuário do SSH (`~/.local/state/gantry/vms`); o arquivo compose de cada um vem do próprio servidor, que guarda onde ele está a cada **Subir**, ou do `state.json` do Gantry instalado lá. As VMs precisam ser do mesmo usuário com que o app conecta.
+Os projetos que já rodam no servidor aparecem sozinhos, mesmo os que outro Gantry criou (o instalado no próprio servidor, por exemplo). Os de containers vêm pelos rótulos do Compose. Os só de VMs (IOL, Dynamips, VPCS, QEMU) o app encontra nas pastas das VMs do usuário do SSH (`~/.local/state/gantry/vms`); o arquivo compose de cada um vem do próprio servidor, que guarda onde ele está quando um Gantry cria, importa ou sobe o projeto, ou do `state.json` do Gantry instalado lá. Vale nos dois sentidos: o que você cria ou importa num servidor pelo Gantry do seu computador aparece no Gantry instalado nele, e vice-versa. As VMs precisam ser do mesmo usuário com que o app conecta.
 
 ## containerd e k3s
 

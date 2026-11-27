@@ -267,7 +267,7 @@ func (s *Server) composeLabRun(ctx context.Context, h *hosts.Host, id, dir strin
 				rts = append(rts, g.Runtime)
 			}
 		}
-		s.store.SetLab(h.Name, id, dir, files, rts, vmNames(p))
+		s.setLab(ctx, h, id, dir, files, rts, vmNames(p))
 		// VMs first: they take longer to boot, and services may need them.
 		if isUpOp(op) && len(p.VMs) > 0 {
 			out, err := s.vmsUp(ctx, h, id, p)

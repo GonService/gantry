@@ -72,4 +72,36 @@ func TestAdoptHostLabs(t *testing.T) {
 	if got := s.store.Known("Nilton")["sem-arquivo"]; !slices.Equal(got.Files, []string{compose}) || !slices.Equal(got.VMs, []string{"R1"}) {
 		t.Errorf("sem-arquivo com compose.files: %+v", got)
 	}
+	// Imported by another Gantry and not brought up: no VM folder yet, only
+	// the compose.files it wrote; the VMs come from the file.
+	imp := filepath.Join(work, "importado", "compose.yaml")
+	os.MkdirAll(filepath.Dir(imp), 0o755)
+	os.WriteFile(imp, []byte("name: importado\nx-vms:\n  PC1:\n    image: vpcs\n  PC2:\n    image: vpcs\n"), 0o644)
+	os.MkdirAll(filepath.Join(root, "importado"), 0o755)
+	os.WriteFile(filepath.Join(root, "importado", "compose.files"), []byte(imp+"\n"), 0o644)
+	hostLabsSeen.Lock()
+	delete(hostLabsSeen.at, "Nilton")
+	hostLabsSeen.Unlock()
+	s.adoptHostLabs(context.Background(), h)
+	if got := s.store.Known("Nilton")["importado"]; got.Dir != filepath.Dir(imp) || !slices.Equal(got.VMs, []string{"PC1", "PC2"}) {
+		t.Errorf("importado: %+v", got)
+	}
+}
+
+// TestSetLabWritesHost: what this Gantry records about a project also stays
+// on the machine, for the Gantry installed there.
+func TestSetLabWritesHost(t *testing.T) {
+	state := t.TempDir()
+	t.Setenv("XDG_STATE_HOME", state)
+	s := &Server{store: labs.OpenStore(filepath.Join(t.TempDir(), "state.json"))}
+	h, err := hosts.New(config.Host{Name: "Nilton", URL: "unix:///tmp/nada.sock"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := []string{"/home/nilton/Área de trabalho/LAB3/compose.yaml"}
+	s.setLab(context.Background(), h, "lab3", "/home/nilton/Área de trabalho/LAB3", files, nil, []string{"R1"})
+	b, err := os.ReadFile(filepath.Join(state, "gantry", "vms", "lab3", "compose.files"))
+	if err != nil || string(b) != files[0]+"\n" {
+		t.Fatalf("compose.files: %q %v", b, err)
+	}
 }

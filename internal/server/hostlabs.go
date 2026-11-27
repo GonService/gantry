@@ -16,8 +16,10 @@ import (
 // Projects with VMs that another Gantry made on the machine (the one
 // installed on it, or the Gantry of a colleague) have no containers with
 // Compose labels to give them away: this one only knew the projects it
-// made itself. Now it asks the machine which projects have VMs and where
-// their compose files are, and adopts the ones it does not know.
+// made itself. Now each Gantry writes on the machine where the compose of
+// each project it creates, imports or brings up is (setLab, vmsUp), and
+// asks the machine which projects it has, adopting the ones it does not
+// know.
 
 const hostLabsEvery = time.Minute
 
@@ -25,6 +27,17 @@ var hostLabsSeen = struct {
 	sync.Mutex
 	at map[string]time.Time
 }{at: map[string]time.Time{}}
+
+// setLab records the lab here and, when that changed something, on the
+// machine too, so the Gantry installed there (or any other) sees it.
+func (s *Server) setLab(ctx context.Context, h *hosts.Host, id, dir string, files, runtimes, vmList []string) {
+	if !s.store.SetLab(h.Name, id, dir, files, runtimes, vmList) || h.Kind == hosts.TCP || len(files) == 0 {
+		return
+	}
+	wctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	_ = vms.SetProjectFiles(wctx, h, id, files)
+}
 
 // adoptHostLabs looks, at most once a minute per host, for projects with VMs
 // on the machine that this Gantry does not know, and remembers them.
@@ -83,6 +96,13 @@ func (s *Server) adoptHostLabs(ctx context.Context, h *hosts.Host) {
 			continue
 		}
 		k.Dir = path.Dir(k.Files[0])
+		if len(k.VMs) == 0 {
+			// Imported or created there but not brought up yet: the VMs
+			// come from the file.
+			if cp, _, err := s.loadProject(ctx, h, k.Files); err == nil {
+				k.VMs = vmNames(cp)
+			}
+		}
 		s.store.Adopt(h.Name, p.Name, k)
 	}
 }

@@ -121,7 +121,7 @@ func (s *Server) labFromGit(w http.ResponseWriter, r *http.Request, h *hosts.Hos
 		}
 	}
 	wd := path.Dir(compose)
-	s.store.SetLab(h.Name, req.Name, wd, []string{compose}, rts, vmNames(p))
+	s.setLab(ctx, h, req.Name, wd, []string{compose}, rts, vmNames(p))
 	resp := map[string]any{"ok": true, "id": req.Name, "path": compose, "output": cloneOut}
 	if req.Up {
 		out, cmd, err := s.composeLab(ctx, h, req.Name, wd, []string{compose}, "up")

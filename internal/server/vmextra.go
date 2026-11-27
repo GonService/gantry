@@ -285,7 +285,7 @@ func (s *Server) vmClone(w http.ResponseWriter, r *http.Request, h *hosts.Host) 
 		if p.VM(req.Name) == nil {
 			return errors.New("a cópia não apareceu no compose")
 		}
-		s.store.SetLab(h.Name, l.ID, l.WorkingDir, l.Files, l.Runtimes, vmNames(p))
+		s.setLab(ctx, h, l.ID, l.WorkingDir, l.Files, l.Runtimes, vmNames(p))
 		o, err := s.vmsUp(ctx, h, l.ID, p)
 		fmt.Fprint(out, o)
 		return err

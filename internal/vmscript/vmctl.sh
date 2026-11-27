@@ -2088,8 +2088,9 @@ status() { # one line per VM of the project: name state pid ssh accel ports vnc 
   done
 }
 
-# projects lists the projects that have VMs on this machine, whoever made
-# them (this Gantry, another one, the Gantry of the machine itself):
+# projects lists the projects of this machine that have VMs or that a
+# Gantry recorded (project-set), whoever made them (this Gantry, another
+# one, the Gantry of the machine itself):
 #   project <name>          then, for each: vm <name>, file <compose file>
 #   state <state.json of a Gantry of this machine>
 # The compose files are the ones project-set wrote; for projects made
@@ -2104,6 +2105,8 @@ projects() {
       [ -n "$found" ] || { echo "project $(basename "$p")"; found=1; }
       echo "vm $(basename "$d")"
     done
+    # Imported or created but not brought up yet: no VMs, but the file.
+    [ -z "$found" ] && [ -s "$p/compose.files" ] && { echo "project $(basename "$p")"; found=1; }
     [ -n "$found" ] && [ -f "$p/compose.files" ] && sed 's/^/file /' "$p/compose.files"
   done
   for f in "${XDG_CONFIG_HOME:-$HOME/.config}/gantry/state.json" "$HOME/Library/Application Support/gantry/state.json"; do

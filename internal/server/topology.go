@@ -64,7 +64,7 @@ func (s *Server) topology(w http.ResponseWriter, r *http.Request, h *hosts.Host)
 			rts = append(rts, g.Runtime)
 		}
 	}
-	s.store.SetLab(h.Name, l.ID, l.WorkingDir, l.Files, rts, vmNames(p))
+	s.setLab(ctx, h, l.ID, l.WorkingDir, l.Files, rts, vmNames(p))
 
 	avail := map[string]hosts.EngineRef{}
 	for _, e := range s.machineEngines(ctx, h) {

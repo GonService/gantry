@@ -298,7 +298,7 @@ func (s *Server) importPackage(ctx context.Context, h *hosts.Host, dir string, d
 		resp["equipment"] = o
 	}
 	if up && job {
-		s.store.SetLab(h.Name, project, dir, files, nil, nil)
+		s.setLab(ctx, h, project, dir, files, nil, nil)
 		jid, err := s.labJob(h, labs.Lab{ID: project, Name: project, WorkingDir: dir, Files: files}, "up")
 		if err != nil {
 			resp["ok"], resp["error"] = false, err.Error()
@@ -312,7 +312,7 @@ func (s *Server) importPackage(ctx context.Context, h *hosts.Host, dir string, d
 			resp["error"] = err.Error()
 		}
 	} else if perr == nil {
-		s.store.SetLab(h.Name, project, dir, files, nil, vmNames(p))
+		s.setLab(ctx, h, project, dir, files, nil, vmNames(p))
 	}
 	return resp, http.StatusOK, nil
 }
