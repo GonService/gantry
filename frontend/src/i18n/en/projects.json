@@ -1,5 +1,4 @@
 {
-  " (já adicionado)": " (already added)",
   " opcional": " optional",
   " · não conectado": " · not connected",
   " · {n} engines": " · {n} engines",
@@ -410,5 +409,6 @@
   "Os arquivos e as pastas são criados junto com o projeto, na pasta dele. Depois, ficam na aba Arquivo do projeto.": "The files and folders are created with the project, in its folder. Afterwards they are in the project's File tab.",
   "Voltar ao compose.yaml": "Back to compose.yaml",
   "{path} já existe no projeto.": "{path} already exists in the project.",
-  "{path} é um arquivo, não uma pasta.": "{path} is a file, not a folder."
+  "{path} é um arquivo, não uma pasta.": "{path} is a file, not a folder.",
+  "já adicionado": "already added"
 }

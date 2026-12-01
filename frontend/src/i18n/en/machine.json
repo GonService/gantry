@@ -183,7 +183,7 @@
   "Nenhum engine de containers nesta máquina. Veja a aba Engines para instalar ou iniciar um.": "No container engine on this machine. See the Engines tab to install or start one.",
   "Nenhum engine respondeu.": "No engine responded.",
   "Nenhum kubeconfig aqui. Clusters entram depois por Configuração › Clusters (escolhendo um arquivo ou colando o conteúdo).": "No kubeconfig here. You can add clusters later in Settings › Clusters (choosing a file or pasting its contents).",
-  "Nenhum projeto ainda. Para rodar projetos aqui, o Gantry precisa de um engine de containers: Criar projeto ajuda a instalar ou iniciar o Podman, ou veja a aba Engines.": "No projects yet. To run projects here, Gantry needs a container engine: Create project helps you install or start Podman, or see the Engines tab.",
+  "Nenhum projeto ainda. Para rodar containers aqui, o Gantry precisa de um engine: Criar projeto ajuda a instalar ou iniciar o Podman, ou veja a aba Engines. Labs só de VMs (IOL, Dynamips, VPCS) não precisam: use Outras formas para importar um pacote ou abrir uma pasta.": "No projects yet. To run containers here, Gantry needs an engine: Create project helps you install or start Podman, or see the Engines tab. Labs of VMs only (IOL, Dynamips, VPCS) need none: use Other ways to import a package or open a folder.",
   "Nenhum projeto ainda. Use Criar projeto: containers, uma VM ou os dois.": "No projects yet. Use Create project: containers, a VM or both.",
   "Nenhum projeto corresponde ao filtro.": "No project matches the filter.",
   "Nenhuma VM de projeto nesta máquina.": "No project VMs on this machine.",

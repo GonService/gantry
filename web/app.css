@@ -799,9 +799,16 @@ tr.kube-problem td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
 .tile-link, .tile-link:hover { text-decoration: none; color: inherit; }
 .tile-link .tile:hover { border-color: var(--brand); }
 .kube-yaml { width: 100%; min-height: 50vh; font-size: 12.5px; }
-.ctx-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; max-height: 34vh; overflow: auto; }
-.ctx-item { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
-.ctx-item input { margin-top: 3px; }
+/* the contexts of a kubeconfig (Add cluster); kctx, not ctx: .ctx-item is the context menu */
+.kctx-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; max-height: 40vh; overflow: auto; padding-right: 2px; }
+.kctx-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; line-height: 1.35; }
+.kctx-item:hover { border-color: var(--brand); }
+.kctx-item.sel { border-color: var(--brand); background: var(--brand-soft); }
+.kctx-item.added { opacity: .6; cursor: default; }
+.kctx-item input { margin-top: 3px; flex: none; }
+.kctx-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kctx-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.kctx-server { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .seg-btn.sel { background: var(--brand-soft); color: var(--brand); }
 .secret-val { word-break: break-all; }
 .nowrap { white-space: nowrap; }

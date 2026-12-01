@@ -15,7 +15,7 @@ import { AlertsBanner } from "@/views/shared/web";
 import { ToolsTab, useMissingTools } from "@/views/tools/ToolsTab";
 import { engKey, forgetMachine, loadCtrs, loadOverview, loadSys, useMachine } from "./store";
 import { useTools } from "@/views/tools/store";
-import { Empty, ConfigTab, ContainersTab, ProjectsTab, SharedTab, VMsTab } from "./tabs";
+import { Empty, ConfigTab, ContainersTab, OtherWays, ProjectsTab, SharedTab, VMsTab } from "./tabs";
 import { CvmInHost, useCvmList } from "../cvm/inhost";
 import { openTerminal } from "@/shell/dock";
 
@@ -320,6 +320,7 @@ function Page({ m, S, tab, meng, mseg }: { m: Machine; S: ReturnType<typeof useA
   if (canTools) tabs.push(["ferramentas", t("Ferramentas"), missing || null]);
   if (p) tabs.push(["config", t("Configuração"), null]);
 
+  const localFiles = m.hosts.find((x) => x.files);
   let body: React.ReactNode;
   if (tab === "engines") body = <LocalEngines />;
   else if (tab === "ferramentas" && canTools) body = <ToolsTab mkey={m.key} local={m.local} host={p ? p.name : ""} />;
@@ -331,11 +332,12 @@ function Page({ m, S, tab, meng, mseg }: { m: Machine; S: ReturnType<typeof useA
         <div className="block-head">
           <h2 className="block-title">{t("Projetos")}</h2>
           <span className="grow" />
+          {localFiles ? <OtherWays host={localFiles} engine={false} /> : null}
           <a className="btn primary" href="#/local/novo">
             {t("＋ Criar projeto")}
           </a>
         </div>
-        <Empty>{t("Nenhum projeto ainda. Para rodar projetos aqui, o Gantry precisa de um engine de containers: Criar projeto ajuda a instalar ou iniciar o Podman, ou veja a aba Engines.")}</Empty>
+        <Empty>{t("Nenhum projeto ainda. Para rodar containers aqui, o Gantry precisa de um engine: Criar projeto ajuda a instalar ou iniciar o Podman, ou veja a aba Engines. Labs só de VMs (IOL, Dynamips, VPCS) não precisam: use Outras formas para importar um pacote ou abrir uma pasta.")}</Empty>
       </div>
     );
   else if (!p)

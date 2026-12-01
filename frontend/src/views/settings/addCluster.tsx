@@ -8,6 +8,26 @@ import { folderOptions, type Groups } from "./folders";
 
 type Ctx = { name: string; server: string; auth: string; current?: boolean; added?: boolean; exec?: string };
 
+// ctxParts makes the long names of GKE and EKS readable: the cluster first,
+// then where it is. gke_<project>_<location>_<cluster>,
+// arn:aws:eks:<region>:<account>:cluster/<cluster>. Others stay as they are.
+export function ctxParts(name: string): { title: string; where: string } {
+  const g = /^gke_([^_]+)_([^_]+)_(.+)$/.exec(name);
+  if (g) return { title: g[3], where: "GKE · " + g[1] + " · " + g[2] };
+  const a = /^arn:aws:eks:([^:]+):([^:]+):cluster\/(.+)$/.exec(name);
+  if (a) return { title: a[3], where: "EKS · " + a[2] + " · " + a[1] };
+  return { title: name, where: "" };
+}
+
+// ctxDefaultName is the name suggested for the sidebar: the cluster, and
+// its project when another context has a cluster of the same name.
+function ctxDefaultName(x: Ctx, all: Ctx[]) {
+  const { title, where } = ctxParts(x.name);
+  if (!where) return x.name;
+  const same = all.filter((o) => ctxParts(o.name).title === title).length > 1;
+  return same ? title + " (" + where.split(" · ")[1] + ")" : title;
+}
+
 function AddCluster({ groups, close }: { groups: Groups; close: () => void }) {
   const [source, setSource] = useState<"arquivo" | "colar">("arquivo");
   const [path, setPath] = useState("");
@@ -162,36 +182,39 @@ function AddCluster({ groups, close }: { groups: Groups; close: () => void }) {
           <span className="spin" /> {t("lendo…")}
         </span>
       ) : list ? (
-        <div className="ctx-list">
-          {list.map((x) => (
-            <label key={x.name} className={"ctx-item" + (x.added ? " muted" : "")}>
-              <input
-                type="radio"
-                name="ctx"
-                disabled={x.added}
-                checked={picked?.name === x.name}
-                onChange={() => {
-                  setPicked(x);
-                  if (!name) setName(x.name);
-                }}
-              />
-              <span>
-                <b>{x.name}</b>
-                {x.current ? (
-                  <span className="badge accent" style={{ marginLeft: 6 }}>
-                    {t("atual")}
+        <div className="kctx-list">
+          {list.map((x) => {
+            const { title, where } = ctxParts(x.name);
+            return (
+              <label key={x.name} className={"kctx-item" + (x.added ? " added" : "") + (picked?.name === x.name ? " sel" : "")} title={x.name}>
+                <input
+                  type="radio"
+                  name="ctx"
+                  disabled={x.added}
+                  checked={picked?.name === x.name}
+                  onChange={() => {
+                    const prev = picked ? ctxDefaultName(picked, list) : "";
+                    setPicked(x);
+                    if (!name || name === prev) setName(ctxDefaultName(x, list));
+                  }}
+                />
+                <span className="kctx-text">
+                  <span className="kctx-title">
+                    <b>{title}</b>
+                    {x.current ? <span className="badge accent">{t("atual")}</span> : null}
+                    {x.added ? <span className="badge">{t("já adicionado")}</span> : null}
                   </span>
-                ) : null}
-                {x.added ? t(" (já adicionado)") : ""}
-                <div className="muted small mono">{x.server + " · " + x.auth}</div>
-                {x.exec ? (
-                  <div className="small" style={{ color: "var(--warn)" }}>
-                    {t("roda: {cmd}", { cmd: x.exec })}
-                  </div>
-                ) : null}
-              </span>
-            </label>
-          ))}
+                  {where ? <span className="muted small">{where}</span> : null}
+                  <span className="muted small mono kctx-server">{x.server + " · " + x.auth}</span>
+                  {x.exec ? (
+                    <span className="small" style={{ color: "var(--warn)" }}>
+                      {t("roda: {cmd}", { cmd: x.exec })}
+                    </span>
+                  ) : null}
+                </span>
+              </label>
+            );
+          })}
         </div>
       ) : null}
       <div className="field">

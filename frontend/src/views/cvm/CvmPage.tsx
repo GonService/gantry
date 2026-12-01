@@ -379,6 +379,11 @@ function Procs({ name }: { name: string }) {
                 </>
               ) : null}
             </span>
+            {back ? (
+              <span className="muted small">
+                {t("O free e o top dentro da máquina contam a memória devolvida ao Mac como usada ({used}); de verdade, os processos usam {n}.", { used: fmtBytes(snap.memUsed), n: fmtBytes(inUse) })}
+              </span>
+            ) : null}
             <span className="cvm-legend" style={{ marginTop: 8 }}>
               <b>Swap</b>
               <span className="mono">{t("{used} de {total}", { used: fmtBytes(snap.swapUsed), total: fmtBytes(snap.swapTotal) })}</span>

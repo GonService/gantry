@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { gantry } from "@/lib/gantry";
 import { ctrHref, enc, fmtAgo, fmtPct, labHref, machHref, newCtrHref, RT_NAME, rtQuery, useApp, type Machine } from "@/lib/app";
+import type { Host } from "@/lib/store";
 import { copyText, fmtBytes } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import { confirm, formDialog } from "@/components/dialog";
@@ -163,33 +164,7 @@ export function ProjectsTab({ m, d }: { m: Machine; d: Overview }) {
         <h2 className="block-title">{t("Projetos")}</h2>
         <span className="muted small">{t("do mais recente para o mais antigo")}</span>
         <span className="grow" />
-        {files ? (
-          <details className="more-menu">
-            <summary className="btn">{t("Outras formas")}</summary>
-            <div className="more-list panel">
-              <a href={newCtrHref(files.name)}>
-                <b>{t("Container avulso")}</b>
-                <span>{t("Um container fora de projeto, pelo formulário completo")}</span>
-              </a>
-              <button type="button" onClick={() => gantry.gitLabDialog(files)}>
-                <b>{t("Projeto de um repositório git")}</b>
-                <span>{t("Clona e usa o compose do repositório")}</span>
-              </button>
-              <button type="button" onClick={() => openDirDialog(files.name, files.compose)}>
-                <b>{t("Abrir pasta com compose")}</b>
-                <span>{t("Um compose que já está no host")}</span>
-              </button>
-              <button type="button" onClick={() => importDialog(files.name)}>
-                <b>{t("Importar pacote")}</b>
-                <span>{t("Um .tar.gz exportado de outro Gantry")}</span>
-              </button>
-              <button type="button" onClick={() => importUNLDialog(files.name)}>
-                <b>{t("Importar do PNETLab/EVE-NG")}</b>
-                <span>{t("Um lab .unl, com os mesmos equipamentos e configurações")}</span>
-              </button>
-            </div>
-          </details>
-        ) : null}
+        {files ? <OtherWays host={files} engine /> : null}
         <a className="btn primary" href={(m.local ? "#/local" : "#/h/" + enc(m.primary!.name)) + "/novo"}>
           {t("＋ Criar projeto")}
         </a>
@@ -300,6 +275,41 @@ function removeProjectsDialog(names: string[]): Promise<{ forget: boolean } | nu
       },
     });
   });
+}
+
+// OtherWays is the menu of the other ways to start a project. Without an
+// engine (engine false) it still opens a package, a folder or a lab of
+// PNETLab: a lab of VMs alone needs none.
+export function OtherWays({ host, engine }: { host: Host; engine: boolean }) {
+  return (
+    <details className="more-menu">
+      <summary className="btn">{t("Outras formas")}</summary>
+      <div className="more-list panel">
+        {engine ? (
+          <a href={newCtrHref(host.name)}>
+            <b>{t("Container avulso")}</b>
+            <span>{t("Um container fora de projeto, pelo formulário completo")}</span>
+          </a>
+        ) : null}
+        <button type="button" onClick={() => gantry.gitLabDialog(host)}>
+          <b>{t("Projeto de um repositório git")}</b>
+          <span>{t("Clona e usa o compose do repositório")}</span>
+        </button>
+        <button type="button" onClick={() => openDirDialog(host.name, host.compose)}>
+          <b>{t("Abrir pasta com compose")}</b>
+          <span>{t("Um compose que já está no host")}</span>
+        </button>
+        <button type="button" onClick={() => importDialog(host.name)}>
+          <b>{t("Importar pacote")}</b>
+          <span>{t("Um .tar.gz exportado de outro Gantry")}</span>
+        </button>
+        <button type="button" onClick={() => importUNLDialog(host.name)}>
+          <b>{t("Importar do PNETLab/EVE-NG")}</b>
+          <span>{t("Um lab .unl, com os mesmos equipamentos e configurações")}</span>
+        </button>
+      </div>
+    </details>
+  );
 }
 
 export function openDirDialog(host: string, compose: string[]) {

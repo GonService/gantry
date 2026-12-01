@@ -316,5 +316,6 @@
   "← Voltar": "← Back",
   "−{n} s": "−{n} s",
   "＋ Criar Container VM": "＋ Create Container VM",
-  "devolvida ao Mac ({n})": "given back to the Mac ({n})"
+  "devolvida ao Mac ({n})": "given back to the Mac ({n})",
+  "O free e o top dentro da máquina contam a memória devolvida ao Mac como usada ({used}); de verdade, os processos usam {n}.": "free and top inside the machine count the memory given back to the Mac as used ({used}); the processes really use {n}."
 }
