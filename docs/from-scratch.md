@@ -692,7 +692,7 @@ You can change the lab from the interface or from the file. The result goes to t
 - **From the Topology:**
   - drag from one port to another to connect a cable;
   - drag a port onto a cloud to put that port on a network;
-  - **+ Network** creates a new network (with optional subnet and DHCP);
+  - **+ Virtual switch** creates a new lab network, a virtual switch with optional subnet and DHCP (only needed with more than two ports on the same segment);
   - right-clicking a device gives console, shell, logs, start and stop;
   - right-click the background › **New note** puts a text on the drawing.
 

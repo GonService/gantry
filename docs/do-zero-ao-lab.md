@@ -690,7 +690,7 @@ Você pode mudar o lab pela interface ou pelo arquivo. O resultado vai para o me
 - **Pela Topologia:**
   - arraste de uma porta a outra para ligar um cabo;
   - arraste uma porta até uma nuvem para pôr essa porta numa rede;
-  - **+ Rede** cria uma rede nova (com subnet e DHCP opcionais);
+  - **+ Switch virtual** cria uma rede do lab nova, um switch virtual com subnet e DHCP opcionais (só é preciso com mais de duas portas no mesmo segmento);
   - o botão direito num equipamento tem console, shell, logs, iniciar e parar;
   - botão direito no fundo › **Nova nota** põe um texto no desenho.
 

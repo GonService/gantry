@@ -409,8 +409,8 @@ export function CableMap({ host, lab, states, drawing }: { host: string; lab: La
   // Networks: create or change one (the dialog), remove one.
   const redeDialog = (r?: Rede) =>
     formDialog({
-      title: r ? t("Rede {name}", { name: r.name }) : t("Nova rede do lab"),
-      intro: t("Uma rede do lab é um switch: várias portas entram nela. A subnet e o DHCP são opcionais; sem eles, os IPs se configuram dentro das máquinas, como num roteador."),
+      title: r ? t("Rede {name}", { name: r.name }) : t("Novo switch virtual"),
+      intro: t("Um switch virtual (rede do lab) põe várias portas no mesmo segmento, sem precisar de um switch no lab. No desenho ele é uma nuvem: arraste uma porta até ela para ligá-la. A subnet e o DHCP são opcionais; sem eles, os IPs se configuram dentro das máquinas."),
       submit: r ? t("Salvar") : t("Criar"),
       fields: [
         { id: "name", label: t("Nome"), value: r?.name ?? "lan-" + String.fromCharCode(97 + redes.length), placeholder: "lan-a" },
@@ -530,7 +530,7 @@ export function CableMap({ host, lab, states, drawing }: { host: string; lab: La
   const bgMenu = (e: React.MouseEvent) => {
     if (e.target !== svg.current) return;
     const p = at(e);
-    openMenu(e, [{ label: t("Nova nota aqui…"), onClick: () => editNote(null, p) }, { label: t("Nova rede aqui…"), onClick: () => redeDialog() }]);
+    openMenu(e, [{ label: t("Nova nota aqui…"), onClick: () => editNote(null, p) }, { label: t("Novo switch virtual aqui…"), onClick: () => redeDialog() }]);
   };
 
   const onMove = (e: React.PointerEvent) => {
@@ -790,6 +790,9 @@ export function CableMap({ host, lab, states, drawing }: { host: string; lab: La
         <span className="muted small">{t("dois cliques num equipamento abrem o console; botão direito num equipamento, numa rede ou num cabo para as ações, e no fundo para uma nota; arraste de uma porta a outra para ligar um cabo, ou até uma nuvem para pôr a porta naquela rede; arraste o fundo (ou segure Espaço) para mover o desenho, Ctrl ou ⌘ + roda para o zoom")}</span>
         <span className="grow" />
         {busy ? <span className="spin" /> : null}
+        <button className="btn small" type="button" disabled={busy} onClick={() => redeDialog()} title={t("Opcional. Põe várias portas no mesmo segmento, como um switch, sem precisar de um switch no lab; pode ter subnet e DHCP. Para ligar só duas portas, basta um cabo.")}>
+          {t("+ Switch virtual")}
+        </button>
         <button className="btn small" type="button" disabled={busy} onClick={spread} title={t("Afasta os equipamentos que estão encostados, mantendo a mesma disposição")}>
           {t("Espaçar")}
         </button>
@@ -815,9 +818,6 @@ export function CableMap({ host, lab, states, drawing }: { host: string; lab: La
             {t("Ajustar")}
           </button>
         </span>
-        <button className="btn small" type="button" disabled={busy} onClick={() => redeDialog()} title={t("Uma rede do lab é um switch: várias portas entram nela, com subnet e DHCP opcionais")}>
-          {t("+ Rede")}
-        </button>
       </div>
       <div
         className={"panel cablemap-wrap" + (panning ? " panning" : space ? " pan-ready" : "")}
